@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Pushkar Shukla — civil engineering, construction estimating, and practical digital solutions.">
     <title>Pushkar Shukla | PORTFOLIO |</title>
+    <script>
+        (function () {
+            var savedTheme = localStorage.getItem('portfolio-theme');
+            var deviceTheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme || deviceTheme);
+        })();
+    </script>
     <style>
         /* Shared color tokens used throughout the page. */
         :root {
@@ -17,6 +24,18 @@
             --soft-shadow: rgba(0, 0, 0, 0.38);
             --heading: #f8fafc;
             --link: #67e8f9;
+        }
+
+        :root[data-theme="light"] {
+            --primary: #0891b2;
+            --primary-deep: #0e7490;
+            --accent: #65a30d;
+            --ink: #1a2529;
+            --muted: #5f6d73;
+            --border: rgba(71, 85, 105, 0.16);
+            --soft-shadow: rgba(15, 23, 42, 0.10);
+            --heading: #111827;
+            --link: #0369a1;
         }
 
         /* Base styles keep layouts predictable and prevent horizontal overflow. */
@@ -38,7 +57,46 @@
             font-weight: 400;
         }
 
-        ::selection { background: var(--primary); color: #171411; }
+        :root[data-theme="light"] body {
+            background:
+                radial-gradient(circle at 12% 8%, rgba(8,145,178,.10), transparent 28%),
+                radial-gradient(circle at 88% 82%, rgba(101,163,13,.07), transparent 24%),
+                linear-gradient(145deg, #f8fafc 0%, #eef3f5 58%, #e7edf0 100%);
+        }
+
+        :root[data-theme="light"] .tabs {
+            background: rgba(248,250,252,.94);
+            box-shadow: 0 10px 28px rgba(15,23,42,.10);
+        }
+
+        :root[data-theme="light"] .tab-button {
+            color: #405159;
+        }
+
+        :root[data-theme="light"] .tab-button.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, #0891b2, #0284c7);
+        }
+
+        :root[data-theme="light"] .content-card,
+        :root[data-theme="light"] .certification-card,
+        :root[data-theme="light"] .stat-item,
+        :root[data-theme="light"] .civ-estimator-card {
+            background: rgba(255,255,255,.94);
+            border-color: rgba(71,85,105,.14);
+            box-shadow: 0 16px 38px rgba(15,23,42,.08);
+        }
+
+        :root[data-theme="light"] .certification-card img {
+            background: #f3f6f7;
+        }
+
+        :root[data-theme="light"] .site-footer {
+            background: #eef3f5;
+            color: #1f2937;
+        }
+
+        ::selection { background: var(--primary); color: #071319; }
         h1, h2, h3 { overflow-wrap: anywhere; }
 
         img, svg, input, select, button { max-width: 100%; }
@@ -92,7 +150,33 @@
             box-shadow: 0 8px 20px rgba(34,211,238,.18);
         }
 
-        .tab-button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+        .theme-toggle {
+            flex: 0 0 40px;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: rgba(255,255,255,.04);
+            color: var(--ink);
+            display: inline-grid;
+            place-items: center;
+            cursor: pointer;
+            transition: background .2s ease, border-color .2s ease, transform .2s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(8deg);
+            border-color: var(--primary);
+            background: rgba(34,211,238,.10);
+        }
+
+        .theme-toggle svg { width: 18px; height: 18px; }
+        .theme-toggle .sun-icon { display: none; }
+        :root[data-theme="light"] .theme-toggle .sun-icon { display: block; }
+        :root[data-theme="light"] .theme-toggle .moon-icon { display: none; }
+
+        .tab-button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible, .theme-toggle:focus-visible {
             outline: 3px solid var(--primary);
             outline-offset: 3px;
         }
@@ -828,6 +912,10 @@
         <button class="tab-button" type="button" data-tab="digital-tools" aria-controls="digital-tools" aria-selected="false" onclick="openTab(event, 'digital-tools')">Digital Tools</button>
         <button class="tab-button" type="button" data-tab="resources" aria-controls="resources" aria-selected="false" onclick="openTab(event, 'resources')">Resources</button>
         <button class="tab-button" type="button" data-tab="about" aria-controls="about" aria-selected="false" onclick="openTab(event, 'about')">About</button>
+        <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch theme" title="Switch light or dark theme">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
     </div>
 
     <!-- Home: image-led introduction, key stats, and contact/project shortcuts. -->
@@ -1253,6 +1341,26 @@
     <!-- Page interactions: tab navigation, cost calculation, and certificate gallery. -->
     <script>
         // Show a valid content panel and keep the main navigation state in sync.
+        var themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', function () {
+                var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+                var nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', nextTheme);
+                localStorage.setItem('portfolio-theme', nextTheme);
+                themeToggle.setAttribute('aria-label', nextTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+            });
+        }
+
+        var deviceThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        if (deviceThemeQuery && typeof deviceThemeQuery.addEventListener === 'function') {
+            deviceThemeQuery.addEventListener('change', function (event) {
+                if (!localStorage.getItem('portfolio-theme')) {
+                    document.documentElement.setAttribute('data-theme', event.matches ? 'dark' : 'light');
+                }
+            });
+        }
+
         function openTab(evt, tabName) {
             var tabTarget = tabName;
             if (!tabTarget && evt && evt.currentTarget) {
