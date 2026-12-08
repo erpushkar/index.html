@@ -83,6 +83,7 @@
         :root[data-theme="light"] .stat-item,
         :root[data-theme="light"] .civ-estimator-card {
             background: rgba(255,255,255,.94);
+            color: var(--ink);
             border-color: rgba(71,85,105,.14);
             box-shadow: 0 16px 38px rgba(15,23,42,.08);
         }
@@ -91,9 +92,91 @@
             background: #f3f6f7;
         }
 
+        :root[data-theme="light"] .civ-estimator-section {
+            background: rgba(255,255,255,.72);
+        }
+
+        :root[data-theme="light"] .civ-input-group input,
+        :root[data-theme="light"] .civ-input-group select {
+            background: #ffffff;
+            color: #1a2529;
+            border-color: rgba(71,85,105,.28);
+        }
+
+        :root[data-theme="light"] .unit-converter-result,
+        :root[data-theme="light"] .civ-estimator-card .civ-result-item,
+        :root[data-theme="light"] .civ-estimator-card .civ-result-item strong {
+            background: #f1f5f7;
+            color: #1a2529;
+        }
+
+        :root[data-theme="light"] .civ-disclaimer {
+            color: #59686f;
+        }
+
+        :root[data-theme="light"] .terms-dialog {
+            background: #f8fafc;
+            color: #1a2529;
+            box-shadow: 0 24px 70px rgba(15,23,42,.28);
+        }
+
+        :root[data-theme="light"] .terms-dialog h2,
+        :root[data-theme="light"] .terms-dialog h3 {
+            color: #111827;
+        }
+
+        :root[data-theme="light"] .terms-dialog p,
+        :root[data-theme="light"] .terms-dialog-close {
+            color: #405159;
+        }
+
+        :root[data-theme="light"] .terms-dialog-close {
+            background: #ffffff;
+            border-color: rgba(71,85,105,.24);
+        }
+
         :root[data-theme="light"] .site-footer {
             background: #eef3f5;
             color: #1f2937;
+        }
+
+        :root[data-theme="light"] .site-footer .footer-link,
+        :root[data-theme="light"] .site-footer [data-theme-text] {
+            color: #405159 !important;
+        }
+
+        :root[data-theme="light"] .site-footer [data-theme-muted] {
+            color: rgba(64,81,89,.72) !important;
+        }
+
+        :root[data-theme="light"] #home .stat-item {
+            background: rgba(255,255,255,.82);
+            border-color: rgba(71,85,105,.18);
+        }
+
+        :root[data-theme="light"] #home .stat-item strong {
+            color: #111827;
+        }
+
+        :root[data-theme="light"] #home .stat-item span {
+            color: #405159;
+        }
+
+        :root[data-theme="light"] .secondary-btn {
+            background: #ffffff;
+            color: #0f4f5e;
+            border: 1px solid #0891b2;
+            box-shadow: 0 10px 24px rgba(8,145,178,.14);
+        }
+
+        :root[data-theme="light"] .secondary-btn:hover {
+            background: #ecfeff;
+            color: #083344;
+            border-color: #0e7490;
+        }
+
+        :root[data-theme="light"] .primary-btn {
+            color: #072f3a;
         }
 
         ::selection { background: var(--primary); color: #071319; }
@@ -148,6 +231,31 @@
             color: #071319;
             border-color: rgba(255,255,255,.20);
             box-shadow: 0 8px 20px rgba(34,211,238,.18);
+        }
+
+        .live-clock {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 190px;
+            min-height: 38px;
+            padding: 7px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: rgba(255,255,255,.04);
+            color: var(--ink);
+            font-size: .78rem;
+            font-weight: 650;
+            line-height: 1.25;
+            text-align: center;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        :root[data-theme="light"] .live-clock {
+            background: #ffffff;
+            color: #405159;
+            border-color: rgba(71,85,105,.18);
         }
 
         .theme-toggle {
@@ -264,12 +372,21 @@
         }
 
         .home-actions {
+            position: relative;
+            z-index: 5;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
             gap: 14px;
             margin-top: 28px;
+            pointer-events: auto;
+        }
+
+        .home-actions button {
+            position: relative;
+            z-index: 6;
+            pointer-events: auto;
         }
 
         .primary-btn, .secondary-btn {
@@ -524,6 +641,7 @@
             position: relative;
             display: flex;
             align-items: center;
+            pointer-events: none;
             min-height: clamp(540px, 74vh, 760px);
             overflow: hidden;
             padding: clamp(32px, 7vw, 88px);
@@ -543,6 +661,14 @@
             position: relative;
             z-index: 1;
             width: min(100%, 690px);
+            pointer-events: none;
+        }
+
+        .hero-content a,
+        .hero-content button,
+        .home-hero button,
+        .home-hero a {
+            pointer-events: auto;
         }
 
         .hero-eyebrow {
@@ -581,6 +707,7 @@
         .hero-description {
             max-width: 510px;
             margin: 25px 0 0;
+            pointer-events: none;
             color: rgba(244,240,232,.8);
             font-size: clamp(1rem, 1.7vw, 1.14rem);
             line-height: 1.8;
@@ -590,6 +717,7 @@
             max-width: 520px;
             margin: 30px 0 0;
             gap: 10px;
+            pointer-events: none;
         }
 
         #home .stat-item {
@@ -604,9 +732,10 @@
         #home .home-actions { justify-content: flex-start; }
         #home > .content-card { margin-top: 24px; }
 
-        #home h1, #home span, #home p { animation: heroReveal .8s ease both; }
-        #home span { animation-delay: .15s; }
-        #home p { animation-delay: .3s; }
+        #home h1 { animation: heroReveal .8s ease both; }
+        #home .hero-description { animation: heroReveal .8s ease .3s both; }
+        #home .hero-title span { animation: heroReveal .8s ease .15s both; }
+        #home .hero-content { isolation: isolate; }
 
         /* Construction-cost estimator form, button, and calculated results. */
         .civ-estimator-section {
@@ -668,7 +797,7 @@
 
         .civ-estimator-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 20px 38px rgba(201,162,39,.1);
+            box-shadow: 0 20px 38px rgba(34,211,238,.12);
         }
 
         .civ-input-group {
@@ -819,7 +948,7 @@
             color: var(--primary);
             font-size: 20px;
             margin-bottom: 20px;
-            border-bottom: 1px solid rgba(201,162,39,.28);
+            border-bottom: 1px solid var(--border);
             padding-bottom: 10px;
         }
 
@@ -839,12 +968,12 @@
             align-items: center;
             margin-top: 20px;
             padding: 15px;
-            background: linear-gradient(135deg, #675b37, #8b7445);
-            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(8,145,178,.82), rgba(14,116,144,.92));
+            border-radius: 8px;
             font-weight: 700;
             font-size: 18px;
-            color: #efffff;
-            border: 1px solid rgba(255,244,204,.18);
+            color: #ffffff;
+            border: 1px solid rgba(103,232,249,.24);
         }
 
         .civ-disclaimer {
@@ -877,10 +1006,25 @@
             }
         }
 
+        /* Keep the primary actions visible on short laptop displays. */
+        @media (max-height: 700px) and (min-width: 768px) {
+            .tab-content { padding-top: 16px; padding-bottom: 16px; }
+            .home-hero {
+                min-height: 500px;
+                padding: 28px clamp(32px, 6vw, 64px);
+            }
+            .hero-eyebrow { margin-bottom: 14px; }
+            .hero-title { font-size: clamp(3.2rem, 7vw, 5rem); }
+            .hero-description { margin-top: 14px; line-height: 1.55; }
+            #home .stat-grid { margin-top: 16px; }
+            #home .home-actions { margin-top: 16px; }
+        }
+
         /* Stack controls and adjust the hero on phone-sized screens. */
         @media (max-width: 767px) {
             .tabs { justify-content: flex-start; padding: 10px 72px 10px 12px; gap: 7px; }
             .tab-button { flex: 1 1 auto; padding: 10px 12px; font-size: 14px; }
+            .live-clock { order: 10; width: 100%; min-height: 34px; margin-top: 2px; }
             .theme-toggle { top: 11px; right: 12px; width: 38px; height: 38px; }
             .tab-content { padding: 12px; }
             .home-hero {
@@ -903,8 +1047,10 @@
             .civ-estimator-header h2 { font-size: 23px; }
             .unit-converter-controls { grid-template-columns: 1fr; gap: 0; }
             .civil-calculator-grid { grid-template-columns: 1fr; }
-            .civ-total-row, .civ-result-item { gap: 12px; }
+            .civ-total-row, .civ-result-item { gap: 12px; flex-wrap: wrap; }
             .civ-result-item span:first-child { overflow-wrap: anywhere; }
+            .civ-total-row span { max-width: 100%; }
+            #civResTotal { margin-left: auto; overflow-wrap: anywhere; text-align: right; }
         }
     </style>
 </head>
@@ -917,6 +1063,7 @@
         <button class="tab-button" type="button" data-tab="digital-tools" aria-controls="digital-tools" aria-selected="false" onclick="openTab(event, 'digital-tools')">Digital Tools</button>
         <button class="tab-button" type="button" data-tab="resources" aria-controls="resources" aria-selected="false" onclick="openTab(event, 'resources')">Resources</button>
         <button class="tab-button" type="button" data-tab="about" aria-controls="about" aria-selected="false" onclick="openTab(event, 'about')">About</button>
+        <time class="live-clock" id="liveClock" aria-live="off"></time>
         <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch theme" title="Switch light or dark theme">
             <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
             <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -948,7 +1095,7 @@
 
                 <div class="home-actions">
                     <button class="primary-btn" type="button" onclick="openTab(event, 'about')">Contact Me</button>
-                    <button class="secondary-btn" type="button" onclick="openTab(event, 'certifications')">Explore Certifications</button>
+                    <button class="secondary-btn" id="exploreCertificationsBtn" type="button" aria-label="Explore all certifications" onclick="openTab(event, 'certifications')">Explore Certifications</button>
                 </div>
             </div>
         </section>
@@ -1346,8 +1493,43 @@
     <!-- Page interactions: tab navigation, cost calculation, and certificate gallery. -->
     <script>
         // Show a valid content panel and keep the main navigation state in sync.
+        function setCopyrightYear() {
+            var copyrightYear = document.getElementById('copyrightYear');
+            if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', setCopyrightYear);
+        } else {
+            setCopyrightYear();
+        }
+
+        function updateLiveClock() {
+            var clock = document.getElementById('liveClock');
+            if (!clock) return;
+
+            var now = new Date();
+            var dateText = now.toLocaleDateString(undefined, {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+            var timeText = now.toLocaleTimeString(undefined, {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+
+            clock.textContent = dateText + '  •  ' + timeText;
+            clock.dateTime = now.toISOString();
+        }
+
+        updateLiveClock();
+        window.setInterval(updateLiveClock, 1000);
+
         var themeToggle = document.getElementById('themeToggle');
         if (themeToggle) {
+            var initialTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+            themeToggle.setAttribute('aria-label', initialTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
             themeToggle.addEventListener('click', function () {
                 var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
                 var nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
@@ -1432,7 +1614,8 @@
         };
 
         function updateUnitOptions() {
-            var category = document.getElementById('unit-category').value;
+            var category = document.getElementById('unit-category').value.toLowerCase();
+            document.getElementById('unit-category').value = category;
             var units = conversionUnits[category];
             var defaultUnits = {
                 length: ['m', 'ft'],
@@ -1462,7 +1645,7 @@
         }
 
         function convertUnits() {
-            var category = document.getElementById('unit-category').value;
+            var category = document.getElementById('unit-category').value.toLowerCase();
             var input = document.getElementById('unit-value');
             var output = document.getElementById('unit-result');
             var rawValue = input.value;
@@ -1744,13 +1927,13 @@
                 </a>
             </div>
 
-            <div style="font-size:14px; margin-bottom:25px; color:rgba(255,255,255,0.7); display:flex; align-items:center; justify-content:center; gap:12px;">
+            <div data-theme-text style="font-size:14px; margin-bottom:25px; color:rgba(255,255,255,0.7); display:flex; align-items:center; justify-content:center; gap:12px;">
                 <button class="footer-link footer-link-button" type="button" onclick="document.getElementById('copyrightTermsDialog').showModal()">Copyright &amp; Terms</button>
                 <span style="color:rgba(255,255,255,0.4);">|</span>
                 <button class="footer-link footer-link-button" type="button" onclick="document.getElementById('privacyPolicyDialog').showModal()">Privacy Policy</button>
             </div>
 
-            <div style="font-size:13px; color:rgba(255,255,255,0.5); letter-spacing:0.3px;">&copy; 2027 PUSHKAR SHUKLA. All rights reserved.</div>
+            <div data-theme-muted style="font-size:13px; color:rgba(255,255,255,0.5); letter-spacing:0.3px;">&copy; <span id="copyrightYear"></span> PUSHKAR SHUKLA. All rights reserved.</div>
         </div>
     </footer>
     <dialog class="terms-dialog" id="copyrightTermsDialog" aria-labelledby="copyrightTermsTitle">
