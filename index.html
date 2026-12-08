@@ -8,15 +8,15 @@
     <style>
         /* Shared color tokens used throughout the page. */
         :root {
-            --primary: #f28a57;
-            --primary-deep: #d56338;
-            --accent: #e5c58c;
-            --ink: #f4f0e8;
-            --muted: #b8c0b9;
-            --border: rgba(229, 197, 140, 0.2);
-            --soft-shadow: rgba(0, 0, 0, 0.24);
-            --heading: #fffaf0;
-            --link: #f0b68f;
+            --primary: #f0aa62;
+            --primary-deep: #cf7d38;
+            --accent: #86bcb1;
+            --ink: #eef2f0;
+            --muted: #a9b3ae;
+            --border: rgba(168, 190, 180, 0.18);
+            --soft-shadow: rgba(0, 0, 0, 0.34);
+            --heading: #f8faf8;
+            --link: #b7d9d0;
         }
 
         /* Base styles keep layouts predictable and prevent horizontal overflow. */
@@ -28,11 +28,12 @@
             max-width: 100vw;
             overflow-x: hidden;
             background:
-                radial-gradient(circle at top, rgba(229,197,140,.08), transparent 25%),
-                radial-gradient(circle at bottom right, rgba(210,99,56,.08), transparent 30%),
-                linear-gradient(180deg, #101514 0%, #151c19 100%);
+                linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+                linear-gradient(145deg, #0b0f0e 0%, #111817 58%, #171d1b 100%);
+            background-size: 48px 48px, 48px 48px, auto;
             color: var(--ink);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Aptos', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
             font-weight: 400;
         }
@@ -56,24 +57,24 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 10px;
-            padding: 14px max(20px, 4vw);
+            gap: 8px;
+            padding: 12px max(20px, 4vw);
             border-bottom: 1px solid var(--border);
-            background: rgba(16,21,19,.94);
-            backdrop-filter: blur(14px);
-            box-shadow: 0 10px 30px rgba(2,6,23,.20);
+            background: rgba(11,15,14,.94);
+            backdrop-filter: blur(18px) saturate(140%);
+            box-shadow: 0 12px 32px rgba(0,0,0,.28);
         }
 
         .tab-button {
-            padding: 11px 18px;
-            border: 1px solid rgba(164, 194, 255, 0.18);
-            border-radius: 999px;
-            background: rgba(255,255,255,.02);
-            color: #dfe7ee;
-            font-size: .95rem;
-            font-weight: 600;
+            padding: 9px 16px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            background: transparent;
+            color: #cad4cf;
+            font-size: .92rem;
+            font-weight: 650;
             cursor: pointer;
-            transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease, border-color .25s ease;
+            transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
         }
 
         .tab-button:hover {
@@ -85,10 +86,10 @@
         }
 
         .tab-button.active {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: #211810;
-            border-color: transparent;
-            box-shadow: 0 8px 20px rgba(210,99,56,.2);
+            background: var(--primary);
+            color: #17120d;
+            border-color: rgba(255,255,255,.18);
+            box-shadow: 0 8px 18px rgba(240,170,98,.16);
         }
 
         .tab-button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
@@ -136,12 +137,12 @@
             max-width: 1000px;
             margin: 0 auto;
             padding: clamp(22px, 4vw, 36px);
-            background: linear-gradient(180deg, rgba(32,40,36,.94), rgba(22,29,26,.98));
+            background: linear-gradient(145deg, rgba(28,36,33,.96), rgba(18,24,22,.98));
             border: 1px solid var(--border);
-            border-radius: 18px;
-            box-shadow: 0 20px 45px var(--soft-shadow);
+            border-radius: 8px;
+            box-shadow: 0 18px 42px var(--soft-shadow);
             color: var(--ink);
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
         }
 
         .stat-grid {
@@ -207,16 +208,17 @@
         }
 
         .primary-btn {
-            background: linear-gradient(135deg, var(--primary), #e8a36d);
-            color: #211810;
-            box-shadow: 0 14px 28px rgba(210, 99, 56, 0.23);
+            background: var(--primary);
+            color: #17120d;
+            border-color: rgba(255,255,255,.16);
+            box-shadow: 0 12px 26px rgba(240,170,98,.18);
             letter-spacing: 0.02em;
         }
 
         .secondary-btn {
-            background: rgba(28,36,32,.76);
+            background: rgba(28,36,33,.88);
             color: var(--ink);
-            border-color: rgba(229,197,140,.38);
+            border-color: rgba(134,188,177,.42);
             box-shadow: 0 12px 24px rgba(18, 28, 39, 0.22);
         }
 
@@ -377,18 +379,18 @@
         /* Certificate gallery. */
         .certification-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 22px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
             max-width: 1100px;
             margin: 0 auto;
         }
 
         .certification-card {
-            background: linear-gradient(180deg, rgba(32,40,36,.96), rgba(22,29,26,.98));
+            background: linear-gradient(145deg, rgba(28,36,33,.98), rgba(17,23,21,.98));
             border: 1px solid var(--border);
-            border-radius: 18px;
+            border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 18px 36px rgba(2,6,23,.14);
+            box-shadow: 0 16px 34px rgba(0,0,0,.22);
             transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
         }
 
@@ -405,8 +407,8 @@
             max-height: 80vh;
             object-fit: contain;
             border-bottom: 1px solid var(--border);
-            background: #edf5fb;
-            padding: 18px;
+            background: #eef2ef;
+            padding: 14px;
         }
 
         .certification-info {
@@ -842,7 +844,7 @@
                         <span>Years of Learning</span>
                     </div>
                     <div class="stat-item">
-                        <strong>9</strong>
+                        <strong>15</strong>
                         <span>Certifications</span>
                     </div>
                     <div class="stat-item">
@@ -1635,7 +1637,7 @@
                 <button class="footer-link footer-link-button" type="button" onclick="document.getElementById('privacyPolicyDialog').showModal()">Privacy Policy</button>
             </div>
 
-            <div style="font-size:13px; color:rgba(255,255,255,0.5); letter-spacing:0.3px;">&copy; 2027 PUSHKAR SHUKLA. All rights reserved.</div>
+            <div style="font-size:13px; color:rgba(255,255,255,0.5); letter-spacing:0.3px;">&copy; 2026 PUSHKAR SHUKLA. All rights reserved.</div>
         </div>
     </footer>
     <dialog class="terms-dialog" id="copyrightTermsDialog" aria-labelledby="copyrightTermsTitle">
