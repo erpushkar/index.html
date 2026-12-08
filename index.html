@@ -151,6 +151,10 @@
         }
 
         .theme-toggle {
+            position: fixed;
+            top: 12px;
+            right: 16px;
+            z-index: 30;
             flex: 0 0 40px;
             width: 40px;
             height: 40px;
@@ -875,8 +879,9 @@
 
         /* Stack controls and adjust the hero on phone-sized screens. */
         @media (max-width: 767px) {
-            .tabs { justify-content: center; padding: 10px 12px; gap: 7px; }
+            .tabs { justify-content: flex-start; padding: 10px 72px 10px 12px; gap: 7px; }
             .tab-button { flex: 1 1 auto; padding: 10px 12px; font-size: 14px; }
+            .theme-toggle { top: 11px; right: 12px; width: 38px; height: 38px; }
             .tab-content { padding: 12px; }
             .home-hero {
                 min-height: 650px;
